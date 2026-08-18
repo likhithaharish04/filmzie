@@ -1,0 +1,319 @@
+/* ============================================
+   ROOT & THEME VARIABLES
+   ============================================ */
+
+:root {
+  --color-light-primary: #f5f0eb;
+  --color-light-secondary: #000;
+  --color-light-brand: #8b3333;
+  --color-light-brand-light: #c44545;
+  --color-light-bg: #ffffff;
+  --color-light-card: #ffffff;
+  --color-light-text: #000;
+  --color-light-text-muted: #666;
+  --color-light-border: #e0e0e0;
+  --color-light-hover: #f0f0f0;
+
+  --color-dark-primary: #0f0f0f;
+  --color-dark-secondary: #ffffff;
+  --color-dark-brand: #ffd700;
+  --color-dark-brand-light: #ffed4e;
+  --color-dark-bg: #0f0f0f;
+  --color-dark-card: #1a1a1a;
+  --color-dark-text: #ffffff;
+  --color-dark-text-muted: #b3b3b3;
+  --color-dark-border: #333;
+  --color-dark-hover: #2a2a2a;
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 12px 48px rgba(0, 0, 0, 0.25);
+
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 500ms ease;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+[data-theme='light'] {
+  --primary: var(--color-light-primary);
+  --secondary: var(--color-light-secondary);
+  --brand: var(--color-light-brand);
+  --brand-light: var(--color-light-brand-light);
+  --bg: var(--color-light-bg);
+  --card: var(--color-light-card);
+  --text: var(--color-light-text);
+  --text-muted: var(--color-light-text-muted);
+  --border: var(--color-light-border);
+  --hover: var(--color-light-hover);
+  --shadow: var(--shadow-sm);
+}
+
+[data-theme='dark'] {
+  --primary: var(--color-dark-primary);
+  --secondary: var(--color-dark-secondary);
+  --brand: var(--color-dark-brand);
+  --brand-light: var(--color-dark-brand-light);
+  --bg: var(--color-dark-bg);
+  --card: var(--color-dark-card);
+  --text: var(--color-dark-text);
+  --text-muted: var(--color-dark-text-muted);
+  --border: var(--color-dark-border);
+  --hover: var(--color-dark-hover);
+  --shadow: var(--shadow-md);
+}
+
+/* Default to light theme */
+html {
+  --primary: var(--color-light-primary);
+  --secondary: var(--color-light-secondary);
+  --brand: var(--color-light-brand);
+  --brand-light: var(--color-light-brand-light);
+  --bg: var(--color-light-bg);
+  --card: var(--color-light-card);
+  --text: var(--color-light-text);
+  --text-muted: var(--color-light-text-muted);
+  --border: var(--color-light-border);
+  --hover: var(--color-light-hover);
+  --shadow: var(--shadow-sm);
+}
+
+/* ============================================
+   GLOBAL STYLES
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color var(--transition-base), color var(--transition-base);
+  line-height: 1.6;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ============================================
+   APP CONTAINER
+   ============================================ */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .main-content {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .main-content {
+    padding: 1rem;
+  }
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+h5 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+h6 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--brand-light);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+button {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--brand);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--brand);
+  border: 2px solid var(--brand);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--brand);
+  color: white;
+}
+
+/* ============================================
+   FORMS
+   ============================================ */
+
+input,
+select {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--card);
+  color: var(--text);
+  transition: border-color var(--transition-fast);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(139, 51, 51, 0.1);
+}
+
+input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  button {
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+}

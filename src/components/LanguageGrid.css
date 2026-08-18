@@ -1,0 +1,150 @@
+/* ============================================
+   LANGUAGE GRID STYLES
+   ============================================ */
+
+.language-grid {
+  margin-bottom: 3rem;
+  animation: fadeIn 600ms ease;
+}
+
+.languages-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .languages-container {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .languages-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .languages-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.language-card {
+  text-decoration: none;
+  color: inherit;
+  background-color: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: all var(--transition-base);
+  cursor: pointer;
+  animation: slideUp 300ms ease backwards;
+}
+
+.language-card:nth-child(1) {
+  animation-delay: 0ms;
+}
+.language-card:nth-child(2) {
+  animation-delay: 50ms;
+}
+.language-card:nth-child(3) {
+  animation-delay: 100ms;
+}
+.language-card:nth-child(4) {
+  animation-delay: 150ms;
+}
+.language-card:nth-child(5) {
+  animation-delay: 200ms;
+}
+.language-card:nth-child(6) {
+  animation-delay: 250ms;
+}
+.language-card:nth-child(7) {
+  animation-delay: 300ms;
+}
+.language-card:nth-child(8) {
+  animation-delay: 350ms;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.language-card:hover {
+  border-color: var(--brand);
+  background-color: var(--hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.language-card:active {
+  transform: translateY(-2px);
+}
+
+.language-item-content {
+  text-align: left;
+}
+
+.language-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.language-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0.25rem 0 0 0;
+}
+
+.language-arrow {
+  font-size: 1.25rem;
+  color: var(--brand);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all var(--transition-base);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.language-card:hover .language-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 1024px) {
+  .language-card {
+    padding: 1.25rem 0.875rem;
+  }
+
+  .language-name {
+    font-size: 1rem;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

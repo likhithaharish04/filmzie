@@ -1,0 +1,104 @@
+/* ============================================
+   GENRES PAGE STYLES
+   ============================================ */
+
+.genres-page {
+  width: 100%;
+}
+
+.genres-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .genres-list {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .genres-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.genre-item {
+  background-color: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: inherit;
+}
+
+.genre-item:hover {
+  border-color: var(--brand);
+  background-color: var(--hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.genre-item-content h3 {
+  margin: 0 0 0.25rem 0;
+  color: var(--text);
+}
+
+.genre-item-content p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.genre-arrow {
+  color: var(--brand);
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+/* Genre Detail */
+.genre-detail {
+  width: 100%;
+}
+
+.genre-header {
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.back-btn {
+  background-color: var(--hover);
+  color: var(--text);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  align-self: flex-start;
+}
+
+.back-btn:hover {
+  background-color: var(--border);
+  color: var(--brand);
+  transform: translateX(-4px);
+}
+
+.genre-header h2 {
+  margin: 0;
+}
+
+.genre-header p {
+  margin: 0;
+  color: var(--text-muted);
+}
